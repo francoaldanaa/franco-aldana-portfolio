@@ -20,11 +20,11 @@ export function SiteHeader() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/franco_aldana.jpeg"
+              src="/franco_aldana.png"
               alt=""
               width={32}
               height={32}
-              className="size-7 rounded-full object-cover md:size-8"
+              className="size-7 md:size-8"
             />
             <span className="hidden text-[13px] font-medium tracking-tight sm:inline">
               {site.name}

@@ -4,14 +4,14 @@ import { links, site } from "@/config/site";
 export function ContactSection() {
   return (
     <SectionReveal className="py-12 md:py-28">
-      {/* Source is 275×275 — keep display ≤ that to avoid pixelation. */}
+      {/* Pre-masked circular PNG — source JPEG has a 1px black square border. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/franco_aldana.jpeg"
+        src="/franco_aldana.png"
         alt={site.name}
         width={275}
         height={275}
-        className="size-24 rounded-full object-cover object-center md:size-28"
+        className="size-24 md:size-28"
         decoding="async"
       />
 
