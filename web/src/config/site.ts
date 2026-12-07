@@ -1,29 +1,39 @@
 export const site = {
   name: "Franco Aldana",
-  title: "Senior iOS Engineer",
-  tagline:
-    "Building native mobile experiences with a focus on craftsmanship, performance, and delightful interactions.",
-  priorEmployers: "Previously at Reddit and Mercado Libre.",
+  title: "iOS Engineer",
+  tagline: "Building native experiences that make complex products feel simple.",
   description:
-    "Personal portfolio showcasing native iOS engineering work — UI craftsmanship, animations, and complex interactions.",
-  intro:
-    "Senior iOS Engineer with 10+ years of experience building large-scale consumer products. At Reddit, owned and contributed to native iOS surfaces serving 20M+ daily active users. Product-minded and highly attentive to UX, with a strong preference for iterating on product and design decisions together with Product, Design, Android, and Web teams. Experienced across UIKit, SwiftUI, concurrency, complex UI state and navigation, performance, media, accessibility, experimentation, analytics, and end-to-end production delivery.",
+    "Software engineer with 10+ years of experience, previously at Reddit and Mercado Libre. Passionate about product development, thoughtful UX, engineering craftsmanship, and building mobile experiences at scale.",
+  metrics: [
+    {
+      value: "10+",
+      label: "Years of software engineering experience",
+    },
+    {
+      value: "20M+",
+      label: "DAU on Reddit surfaces I contributed to",
+    },
+    {
+      value: "0 → 1",
+      label: "End-to-end product development",
+    },
+  ],
   aboutExtras: [
     {
-      title: "Based in Argentina",
-      body: "Remote-friendly Senior iOS engineer with professional working proficiency in English and native Spanish.",
+      title: "Based in Buenos Aires, Argentina",
+      body: "Remote-friendly Senior iOS engineer. Experienced working in English-speaking, cross-functional international teams.",
     },
     {
       title: "What I care about",
-      body: "Complex consumer UI, media and navigation state, architectural migrations, concurrency done carefully, and shipping experiences that stay reliable after launch.",
+      body: "Product ownership, thoughtful UX, and native craft — especially complex consumer interfaces, reliable delivery, and collaboration with Product, Design, and platform teams.",
     },
     {
       title: "Background",
-      body: "Before consumer apps at Reddit and Mercado Libre / Mercado Pago, I built mission-critical identification software at Policía Federal Argentina and taught algorithms at UADE. I hold a Computer Science degree (Ingeniero en Informática) from UADE, 2020.",
+      body: "A decade in software engineering, with deep native iOS work at Reddit and Mercado Libre / Mercado Pago, plus earlier mission-critical systems at Policía Federal Argentina. Computer Engineering (Ingeniero en Informática) from UADE, 2020.",
     },
     {
       title: "How I work",
-      body: "I stay with features beyond the happy path — instrumentation, experimentation, accessibility, production hardening, and cleanup — and I collaborate closely with Product, Design, Android, and Web.",
+      body: "I stay with features beyond the happy path — instrumentation, accessibility, production hardening, and cleanup — and I use AI as an engineering accelerator while owning architecture, quality, and product outcomes.",
     },
   ],
 } as const;

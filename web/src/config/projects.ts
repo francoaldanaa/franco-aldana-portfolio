@@ -69,15 +69,13 @@ export const projects: Project[] = [
     accent: "#FF4500",
     category: "professional",
     description:
-      "Reddit Pro / Publisher tooling for heavy contributors — publishers and brands that post at scale (for example The New York Times). Trends surfaces recommendations and contribution guidance so those accounts can discover what’s working and keep publishing with momentum.",
-    role: "Built the experience from scratch with another developer on the team — including onboarding (not shown in this recording), GraphQL integration, pagination, UI states, optimistic mutations, localization, telemetry, experimentation, and production hardening.",
+      "Reddit Pro tooling for publishers, brands, and professional content creators posting at scale. Trends surfaces recommendations and contribution guidance so those accounts can discover what’s working and keep publishing with momentum.",
+    role: "Co-developed the experience from the ground up, contributing across architecture, native UI implementation, GraphQL integration, and production delivery — including pagination, UI states, optimistic mutations, localization, telemetry, and experimentation.",
     technologies: [
       "SwiftUI",
       "UIKit",
-      "async/await",
+      "Swift Concurrency",
       "Combine",
-      "AVFoundation",
-      "Core Data",
       "GraphQL / Apollo",
       "Experimentation",
       "Analytics",
@@ -87,7 +85,7 @@ export const projects: Project[] = [
   },
   {
     id: "mercadopago",
-    name: "Security Screenlock",
+    name: "Security Screen Lock",
     company: "Mercado Pago / Mercado Libre",
     logo: {
       mode: "static",
@@ -102,32 +100,30 @@ export const projects: Project[] = [
     accent: "#009EE3",
     category: "professional",
     description:
-      "Account-security experience for Mercado Pago — the opening security blocker that protects authentication and device-trust flows before sensitive actions continue.",
-    role: "Senior iOS engineer on Account Security for Mercado Libre and Mercado Pago. Owned and evolved native security flows including screen lock, device-security settings, and in-app security methods.",
+      "A native security experience designed to protect users’ financial accounts through device-level authentication and access protection.",
+    role: "Senior iOS engineer on Account Security for Mercado Libre and Mercado Pago. Built and evolved screen-lock and related authentication flows where reliability, edge cases, and careful state handling matter inside a large-scale fintech application.",
     technologies: [
       "SwiftUI",
       "UIKit",
-      "async/await",
+      "Swift Concurrency",
       "Combine",
       "Telemetry",
-      "Screenlock",
-      "Regulations",
     ],
     layout: "media-right",
-    videos: [v("mercadopago", "Security blocker", "mercadopago.mov")],
+    videos: [v("mercadopago", "Screen lock", "mercadopago.mov")],
     heroPoster: "/videos/posters/mercadopago.jpg",
   },
   {
     id: "wetalli",
-    name: "End-to-end app development",
+    name: "Shared Household Tracking",
     company: "Wetalli",
     logo: { mode: "static", src: "/logos/wetalli.png", height: 48 },
-    accent: "#1B5E3B",
+    accent: "#2F9B63",
     category: "personal",
     description:
-      "A household-first iOS app for quickly recording recurring events and understanding what happens over time. It helps couples, families, roommates, pet owners, and caregivers answer simple everyday questions such as “Has the dog been fed?”, “Who watered the plants?”, or “How many times did this happen this week?” Unlike a conventional habit tracker, Wetalli is designed for events that can happen repeatedly and at irregular times. A one-tap interaction—from the app or an interactive widget—creates an entry, while history, charts, reminders, targets, and limits turn those entries into useful shared awareness.",
-    role: "Personal product — design, architecture, and native iOS implementation including onboarding and interactive widgets.",
-    technologies: ["SwiftUI", "UIKit", "async/await", "Core Data", "WidgetKit"],
+      "A household-first iOS app for recording recurring everyday events and turning them into shared awareness — from one-tap logging and interactive widgets to history, charts, reminders, and limits.",
+    role: "Independent product ownership end to end: product definition, UI/UX design, architecture, and native iOS implementation.",
+    technologies: ["SwiftUI", "UIKit", "Swift Concurrency", "Core Data", "WidgetKit"],
     layout: "media-left",
     videos: [
       v("wetalli-onboarding", "Onboarding", "wetalli_onboarding.mov"),
@@ -136,7 +132,7 @@ export const projects: Project[] = [
   },
   {
     id: "condor",
-    name: "Home and New exchange flows",
+    name: "Crypto Exchange Experience",
     company: "Condor",
     logo: {
       mode: "theme-tint",
@@ -147,19 +143,19 @@ export const projects: Project[] = [
     accent: "#2563EB",
     category: "consulting",
     description:
-      "A currency exchange application. Built the flow for completing a new crypto exchange — from quote through confirmation across light and dark treatments.",
-    role: "App consulting — shipped the Home experience and the new crypto exchange flow, including default and expired quote states.",
-    technologies: ["SwiftUI", "UIKit", "async/await"],
+      "A currency exchange application focused on multi-step crypto transaction flows — custom animations and transitions, transaction lifecycle and UI state management, and time-sensitive quotes with expiration states.",
+    role: "App consulting engagement covering the Home experience and a new crypto exchange flow, with careful attention to UX in financial transactions across light and dark treatments.",
+    technologies: ["SwiftUI", "UIKit", "Swift Concurrency"],
     layout: "media-right",
     videos: [
       v("condor-dark", "Dark", "condor_dark.mov"),
       v("condor-light-default", "Light", "condor_light_default.MP4"),
-      v("condor-light-expired", "Expired exchange", "condor_light_expired.mov"),
+      v("condor-light-expired", "Expired quote", "condor_light_expired.mov"),
     ],
   },
   {
     id: "profound",
-    name: "Home design and Aim suggestion detail",
+    name: "AI Marketing — Mobile Product Concept",
     company: "Profound",
     logo: {
       mode: "theme-pair",
@@ -170,8 +166,8 @@ export const projects: Project[] = [
     accent: "#A3A3A3",
     category: "prototype",
     description:
-      "A prototype mock for the Profound mobile app, featuring Aim — Profound’s AI Marketing agent — across dark and light presentations.",
-    role: "Designed and prototyped the mobile experience for Aim and core Profound surfaces.",
+      "An independent native iOS prototype exploring how Profound’s AI marketing capabilities could translate into an intuitive mobile experience. Focused on actionable insights, AI-generated recommendations, and progressive exploration of suggested actions.",
+    role: "Independent product exploration — not official Profound work. Emphasizes product thinking, mobile-first adaptation, and native interaction patterns for a complex desktop-oriented product.",
     technologies: ["SwiftUI"],
     layout: "media-left",
     videos: [
@@ -218,10 +214,10 @@ export const experience = [
       "Programming III — Algorithms: algorithm and software-design best practices focused on algorithmic efficiency.",
   },
   {
-    role: "Computer Science degree",
+    role: "Computer Engineering",
     organization: "UADE",
     period: "2020",
     summary:
-      "Ingeniero en Informática. Final project: AI-assisted sign-language communication system pairing wearable gloves with a mobile app.",
+      "Ingeniero en Informática (Computer Engineering). Final project: AI-assisted sign-language communication system pairing wearable gloves with a mobile app.",
   },
 ] as const;

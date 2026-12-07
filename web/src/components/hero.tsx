@@ -17,22 +17,38 @@ export function Hero() {
       </p>
       <h1 className="mx-auto mt-4 max-w-[700px] text-4xl font-medium tracking-tight text-[var(--ink-primary)] md:text-[56px] md:leading-[64px]">
         {reduce ? (
-          <>
-            {site.title}
-            <br />
-            Crafting native iOS experiences
-          </>
+          site.title
         ) : (
-          <>
-            <Line delay={0}>{site.title}</Line>
-            <Line delay={0.09}>Crafting native</Line>
-            <Line delay={0.18}>iOS experiences</Line>
-          </>
+          <Line delay={0}>{site.title}</Line>
         )}
       </h1>
-      <p className="mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-[var(--ink-secondary)]">
-        {site.tagline} {site.priorEmployers}
+      <p className="mx-auto mt-5 max-w-2xl text-lg font-medium tracking-tight text-[var(--ink-primary)] md:text-xl md:leading-snug">
+        {reduce ? (
+          site.tagline
+        ) : (
+          <Line delay={0.1}>{site.tagline}</Line>
+        )}
       </p>
+      <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-[var(--ink-secondary)]">
+        {site.description}
+      </p>
+
+      <dl className="mx-auto mt-8 grid max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+        {site.metrics.map((metric) => (
+          <div
+            key={metric.value}
+            className="rounded-xl border border-[var(--rule-inner)] bg-[var(--well-bg)] px-4 py-3 text-left sm:text-center"
+          >
+            <dt className="text-lg font-medium tracking-tight text-[var(--ink-primary)]">
+              {metric.value}
+            </dt>
+            <dd className="mt-1 text-[12px] leading-snug text-[var(--ink-muted)]">
+              {metric.label}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
       <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
         <a href="#work" className="btn-primary">
           Explore my work
@@ -43,7 +59,7 @@ export function Hero() {
       </div>
 
       <motion.div
-        className="mt-20 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 md:gap-4"
+        className="mt-16 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 md:gap-4"
         initial={reduce ? false : { opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.35, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}

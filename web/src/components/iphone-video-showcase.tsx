@@ -213,22 +213,28 @@ function DeviceFrame({
   compact?: boolean;
 }) {
   const maxWidth = compact ? 260 : 320;
+  // Fixed px glow — avoids % sizing and CSS filter blur, which both shift
+  // visually while parent opacity/transform animations settle.
+  const glowWidth = compact ? 460 : 560;
+  const glowHeight = compact ? 640 : 760;
   return (
     <div
       className="relative mx-auto w-full overflow-visible px-8 py-10"
       style={{ maxWidth: `min(100%, ${maxWidth + 64}px)` }}
     >
       <div
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[120%] w-[140%] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 -translate-x-1/2 -translate-y-1/2"
         style={{
-          background: `radial-gradient(ellipse at center, color-mix(in srgb, ${accent} 42%, transparent) 0%, color-mix(in srgb, ${accent} 18%, transparent) 42%, transparent 72%)`,
+          width: glowWidth,
+          height: glowHeight,
+          background: `radial-gradient(ellipse at center, color-mix(in srgb, ${accent} 52%, transparent) 0%, color-mix(in srgb, ${accent} 24%, transparent) 38%, color-mix(in srgb, ${accent} 8%, transparent) 62%, transparent 78%)`,
         }}
         aria-hidden
       />
       <div
         className="relative rounded-[2.75rem] border border-[var(--phone-rim)] bg-[var(--phone-body)] p-2"
         style={{
-          boxShadow: `0 40px 90px -20px color-mix(in srgb, ${accent} 35%, transparent)`,
+          boxShadow: `0 32px 72px -14px color-mix(in srgb, ${accent} 40%, transparent)`,
         }}
       >
         <div className="relative overflow-hidden rounded-[2.25rem] bg-black">

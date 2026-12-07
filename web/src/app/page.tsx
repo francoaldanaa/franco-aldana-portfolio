@@ -5,6 +5,7 @@ import { FloatingConnect } from "@/components/floating-connect";
 import { Hero } from "@/components/hero";
 import { ProjectShowcase } from "@/components/project-showcase";
 import { SectionReveal } from "@/components/section-reveal";
+import { SectionWheel } from "@/components/section-wheel";
 import { SiteHeader } from "@/components/site-header";
 import { projects } from "@/config/projects";
 import { site } from "@/config/site";
@@ -13,6 +14,7 @@ export default function Home() {
   return (
     <>
       <SiteHeader />
+      <SectionWheel />
       <FloatingConnect />
       <main>
         <Hero />
@@ -27,7 +29,11 @@ export default function Home() {
                 About me
               </p>
               <p className="mt-4 max-w-3xl text-[17px] leading-relaxed text-[var(--ink-secondary)] md:text-lg">
-                {site.intro}
+                I like working close to the product — pairing with Design and
+                Product, sweating interaction details, and staying with features
+                long enough to make them reliable in production. Most of my
+                recent work has been native iOS at consumer scale; the through
+                line is craftsmanship and clear ownership.
               </p>
               <div className="mt-10 grid gap-8 sm:grid-cols-2">
                 {site.aboutExtras.map((item) => (

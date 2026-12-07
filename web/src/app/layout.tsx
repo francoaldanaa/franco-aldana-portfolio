@@ -12,11 +12,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Franco Aldana — Senior iOS Engineer",
   description:
-    "Portfolio showcasing native iOS engineering — craftsmanship, performance, and delightful interactions.",
+    "Software engineer with 10+ years of experience, previously at Reddit and Mercado Libre. Building native experiences that make complex products feel simple.",
   openGraph: {
     title: "Franco Aldana — Senior iOS Engineer",
     description:
-      "Portfolio showcasing native iOS engineering — craftsmanship, performance, and delightful interactions.",
+      "Software engineer with 10+ years of experience, previously at Reddit and Mercado Libre. Building native experiences that make complex products feel simple.",
     type: "website",
   },
 };

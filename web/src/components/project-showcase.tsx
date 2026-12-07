@@ -6,9 +6,9 @@ import { SectionReveal } from "@/components/section-reveal";
 import type { Project } from "@/config/projects";
 
 const categoryLabel: Record<Project["category"], string> = {
-  personal: "Personal project",
+  personal: "Personal product",
   professional: "Professional work",
-  prototype: "Product prototype",
+  prototype: "Independent prototype",
   consulting: "App consulting",
 };
 
@@ -121,36 +121,36 @@ export function ProjectShowcase({
       ? "md:grid-cols-[0.95fr_1.05fr]"
       : "md:grid-cols-[1.05fr_0.95fr]";
 
+  const revealedCopy = (
+    <SectionReveal delay={(index % 3) * 0.04} amount={0.45}>
+      {copy}
+    </SectionReveal>
+  );
+
   return (
     <section
       id={project.id}
       className="project-snap flex h-[100svh] items-center overflow-visible py-8 md:py-10"
       aria-labelledby={`${project.id}-title`}
     >
-      <SectionReveal
-        delay={(index % 3) * 0.04}
-        className="w-full overflow-visible"
-        amount={0.45}
+      <article
+        className={`grid w-full grid-cols-1 items-center gap-6 overflow-visible md:gap-8 ${grid}`}
       >
-        <article
-          className={`grid grid-cols-1 items-center gap-6 overflow-visible md:gap-8 ${grid}`}
-        >
-          <h3 id={`${project.id}-title`} className="sr-only">
-            {project.name}
-          </h3>
-          {project.layout === "media-left" ? (
-            <>
-              {media}
-              {copy}
-            </>
-          ) : (
-            <>
-              {copy}
-              {media}
-            </>
-          )}
-        </article>
-      </SectionReveal>
+        <h3 id={`${project.id}-title`} className="sr-only">
+          {project.name}
+        </h3>
+        {project.layout === "media-left" ? (
+          <>
+            {media}
+            {revealedCopy}
+          </>
+        ) : (
+          <>
+            {revealedCopy}
+            {media}
+          </>
+        )}
+      </article>
     </section>
   );
 }
