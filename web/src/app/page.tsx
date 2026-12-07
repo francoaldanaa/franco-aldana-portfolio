@@ -16,14 +16,14 @@ export default function Home() {
       <SiteHeader />
       <SectionWheel />
       <FloatingConnect />
-      <main>
+      <main className="pb-8 md:pb-0">
         <Hero />
 
         <section
           id="work"
-          className="page-snap flex min-h-[100svh] items-center"
+          className="page-snap flex items-center py-10 md:min-h-[100svh] md:py-0"
         >
-          <div className="mx-auto w-full max-w-[950px] px-6 py-16 md:py-20">
+          <div className="mx-auto w-full max-w-[950px] px-6 py-8 md:py-20">
             <SectionReveal>
               <p className="text-[11px] font-medium uppercase tracking-widest text-[var(--ink-caption)]">
                 About me
@@ -62,7 +62,7 @@ export default function Home() {
         </div>
 
         <div
-          className="page-snap flex min-h-[100svh] items-center"
+          className="page-snap flex items-center py-10 md:min-h-[100svh] md:py-0"
           id="about"
         >
           <div className="mx-auto w-full max-w-[950px] px-6">
@@ -72,7 +72,7 @@ export default function Home() {
 
         <section
           id="expertise"
-          className="page-snap flex min-h-[100svh] items-center"
+          className="page-snap flex items-center py-10 md:min-h-[100svh] md:py-0"
         >
           <div className="mx-auto w-full max-w-[950px] px-6">
             <ExpertiseSection />
@@ -80,7 +80,7 @@ export default function Home() {
         </section>
 
         <footer
-          className="page-snap flex min-h-[100svh] items-center"
+          className="page-snap flex items-center py-10 pb-24 md:min-h-[100svh] md:py-0"
           id="contact"
         >
           <div className="mx-auto w-full max-w-[950px] px-6">

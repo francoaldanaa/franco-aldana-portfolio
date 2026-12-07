@@ -42,13 +42,14 @@ export function FloatingConnect() {
       href={links.linkedin}
       target="_blank"
       rel="noopener noreferrer"
-      className={`fixed bottom-6 right-6 z-50 inline-flex h-11 items-center gap-2.5 rounded-full bg-[var(--ink-primary)] px-5 text-[13px] font-medium text-[var(--bg)] shadow-[0_12px_40px_-12px_rgba(0,0,0,0.55)] transition-all duration-300 hover:opacity-90 ${
+      className={`fixed right-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-50 inline-flex h-11 items-center gap-2.5 rounded-full bg-[var(--ink-primary)] px-3.5 text-[13px] font-medium text-[var(--bg)] shadow-[0_12px_40px_-12px_rgba(0,0,0,0.55)] transition-all duration-300 hover:opacity-90 md:right-6 md:bottom-6 md:px-5 ${
         visible
           ? "pointer-events-auto translate-y-0 opacity-100"
           : "pointer-events-none translate-y-3 opacity-0"
       }`}
     >
-      Let’s connect
+      <span className="hidden sm:inline">Let’s connect</span>
+      <span className="sm:hidden">Connect</span>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/logos/linkedin.png"

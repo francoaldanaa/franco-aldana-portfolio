@@ -20,18 +20,6 @@ export function ProjectShowcase({
   index: number;
 }) {
   const logoHeight = project.logo.height ?? 60;
-  const logoStyle =
-    project.logo.mode === "current-color"
-      ? {
-          height: logoHeight,
-          width: Math.round(logoHeight * 1.8),
-          maxWidth: "100%",
-        }
-      : {
-          height: logoHeight,
-          width: "auto",
-          maxWidth: "100%",
-        };
 
   const media = (
     <IPhoneVideoShowcase
@@ -44,7 +32,6 @@ export function ProjectShowcase({
   const brandLockup = project.brands?.length ? (
     <div className="flex flex-col gap-1">
       {project.brands.map((brand, brandIndex) => {
-        const height = brand.height ?? 48;
         const label =
           brandIndex < (project.brands?.length ?? 0) - 1
             ? `${brand.name} /`
@@ -55,10 +42,9 @@ export function ProjectShowcase({
             <img
               src={brand.src}
               alt=""
-              className="shrink-0 object-contain object-left"
-              style={{ height, width: "auto" }}
+              className="h-10 w-auto shrink-0 object-contain object-left md:h-12"
             />
-            <p className="text-xl font-medium tracking-tight text-[var(--ink-primary)] md:text-2xl">
+            <p className="text-lg font-medium tracking-tight text-[var(--ink-primary)] md:text-2xl">
               {label}
             </p>
           </div>
@@ -72,11 +58,16 @@ export function ProjectShowcase({
         mode={project.logo.mode}
         src={project.logo.src}
         lightSrc={project.logo.lightSrc}
-        className="shrink-0 object-contain object-left"
-        style={logoStyle}
+        className="h-10 w-auto shrink-0 object-contain object-left md:h-[var(--logo-h)]"
+        style={
+          {
+            "--logo-h": `${logoHeight}px`,
+            maxWidth: "100%",
+          } as React.CSSProperties
+        }
       />
       {!project.logo.includesName && (
-        <p className="text-2xl font-medium tracking-tight text-[var(--ink-primary)] md:text-3xl">
+        <p className="text-xl font-medium tracking-tight text-[var(--ink-primary)] md:text-3xl">
           {project.company}
         </p>
       )}
@@ -88,22 +79,22 @@ export function ProjectShowcase({
       {brandLockup}
 
       <p
-        className="mt-5 text-[11px] font-medium uppercase tracking-widest"
+        className="mt-4 text-[11px] font-medium uppercase tracking-widest md:mt-5"
         style={{ color: project.accent }}
       >
         {categoryLabel[project.category]}
       </p>
 
-      <h3 className="mt-2 text-3xl font-medium tracking-tight text-[var(--ink-primary)]">
+      <h3 className="mt-2 text-2xl font-medium tracking-tight text-[var(--ink-primary)] md:text-3xl">
         {project.name}
       </h3>
 
-      <p className="mt-4 text-[15px] leading-relaxed text-[var(--ink-secondary)]">
+      <p className="mt-3 text-[15px] leading-relaxed text-[var(--ink-secondary)] md:mt-4">
         {project.description}
       </p>
       <p className="mt-3 text-sm text-[var(--ink-muted)]">{project.role}</p>
 
-      <ul className="mt-6 flex flex-wrap gap-2">
+      <ul className="mt-5 flex flex-wrap gap-2 md:mt-6">
         {project.technologies.map((tag) => (
           <li
             key={tag}
@@ -116,40 +107,35 @@ export function ProjectShowcase({
     </div>
   );
 
-  const grid =
-    project.layout === "media-left"
-      ? "md:grid-cols-[0.95fr_1.05fr]"
-      : "md:grid-cols-[1.05fr_0.95fr]";
-
   const revealedCopy = (
-    <SectionReveal delay={(index % 3) * 0.04} amount={0.45}>
+    <SectionReveal delay={(index % 3) * 0.04} amount={0.25}>
       {copy}
     </SectionReveal>
   );
 
+  const mediaFirst = project.layout === "media-left";
+  const grid = mediaFirst
+    ? "md:grid-cols-[0.95fr_1.05fr]"
+    : "md:grid-cols-[1.05fr_0.95fr]";
+
+  // Mobile always stacks phone then copy. Desktop keeps designed column order.
+  const mediaOrder = mediaFirst ? "order-1" : "order-1 md:order-2";
+  const copyOrder = mediaFirst ? "order-2" : "order-2 md:order-1";
+
   return (
     <section
       id={project.id}
-      className="project-snap flex h-[100svh] items-center overflow-visible py-8 md:py-10"
+      className="project-snap flex h-auto items-start overflow-visible py-10 pb-16 md:h-[100svh] md:items-center md:py-10 md:pb-10"
       aria-labelledby={`${project.id}-title`}
     >
       <article
-        className={`grid w-full grid-cols-1 items-center gap-6 overflow-visible md:gap-8 ${grid}`}
+        className={`grid w-full grid-cols-1 items-center gap-4 overflow-visible md:gap-8 ${grid}`}
       >
         <h3 id={`${project.id}-title`} className="sr-only">
           {project.name}
         </h3>
-        {project.layout === "media-left" ? (
-          <>
-            {media}
-            {revealedCopy}
-          </>
-        ) : (
-          <>
-            {revealedCopy}
-            {media}
-          </>
-        )}
+        <div className={mediaOrder}>{media}</div>
+        <div className={copyOrder}>{revealedCopy}</div>
       </article>
     </section>
   );

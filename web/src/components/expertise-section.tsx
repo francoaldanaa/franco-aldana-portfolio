@@ -24,7 +24,7 @@ const categoryIcons: Record<SkillCategoryId, LucideIcon> = {
 
 export function ExpertiseSection() {
   return (
-    <SectionReveal className="py-16 md:py-20">
+    <SectionReveal className="py-8 md:py-20">
       <ExpertisePanel />
     </SectionReveal>
   );
@@ -32,7 +32,7 @@ export function ExpertiseSection() {
 
 function ExpertisePanel() {
   return (
-    <div className="rounded-2xl border border-[var(--rule-inner)] bg-[var(--panel-bg)] p-8 md:p-10">
+    <div className="rounded-2xl border border-[var(--rule-inner)] bg-[var(--panel-bg)] p-5 sm:p-8 md:p-10">
       <h2 className="text-2xl font-medium tracking-tight text-[var(--ink-primary)]">
         Engineering expertise
       </h2>
@@ -41,7 +41,7 @@ function ExpertisePanel() {
         craft. AI-assisted workflows accelerate exploration and delivery while I
         retain ownership of decisions and quality.
       </p>
-      <div className="mt-10 grid gap-8 sm:grid-cols-2">
+      <div className="mt-8 grid gap-7 sm:grid-cols-2 md:mt-10 md:gap-8">
         {skillCategories.map((category) => {
           const Icon = categoryIcons[category.id];
           return (

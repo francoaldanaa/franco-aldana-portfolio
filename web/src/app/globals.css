@@ -45,7 +45,6 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
   scroll-padding-top: 74px;
   background-color: var(--bg);
   color: var(--ink-primary);
@@ -56,14 +55,21 @@ body {
   color: var(--ink-primary);
 }
 
-.page-snap,
-.project-snap {
-  scroll-snap-align: center;
-  scroll-snap-stop: normal;
-}
+/* Desktop keeps the paginated snap experience; mobile uses natural scroll. */
+@media (min-width: 768px) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
 
-.project-snap {
-  scroll-snap-stop: always;
+  .page-snap,
+  .project-snap {
+    scroll-snap-align: center;
+    scroll-snap-stop: normal;
+  }
+
+  .project-snap {
+    scroll-snap-stop: always;
+  }
 }
 
 .logo-theme-tint {
@@ -94,5 +100,11 @@ body {
   html {
     scroll-behavior: auto;
     scroll-snap-type: none;
+  }
+}
+
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 64px;
   }
 }

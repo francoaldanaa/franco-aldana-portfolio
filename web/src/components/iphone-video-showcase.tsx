@@ -219,15 +219,22 @@ function DeviceFrame({
   const glowHeight = compact ? 640 : 760;
   return (
     <div
-      className="relative mx-auto w-full overflow-visible px-8 py-10"
+      className="relative mx-auto w-[min(100%,180px)] overflow-visible px-3 py-4 sm:w-full sm:px-8 sm:py-10"
       style={{ maxWidth: `min(100%, ${maxWidth + 64}px)` }}
     >
       <div
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 -translate-x-1/2 -translate-y-1/2"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 hidden -translate-x-1/2 -translate-y-1/2 sm:block"
         style={{
           width: glowWidth,
           height: glowHeight,
           background: `radial-gradient(ellipse at center, color-mix(in srgb, ${accent} 52%, transparent) 0%, color-mix(in srgb, ${accent} 24%, transparent) 38%, color-mix(in srgb, ${accent} 8%, transparent) 62%, transparent 78%)`,
+        }}
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[120%] w-[130%] -translate-x-1/2 -translate-y-1/2 sm:hidden"
+        style={{
+          background: `radial-gradient(ellipse at center, color-mix(in srgb, ${accent} 48%, transparent) 0%, color-mix(in srgb, ${accent} 18%, transparent) 45%, transparent 72%)`,
         }}
         aria-hidden
       />

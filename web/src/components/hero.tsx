@@ -10,46 +10,46 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="page-snap mx-auto flex min-h-[100svh] max-w-[950px] flex-col justify-center px-6 pb-16 pt-28 text-center"
+      className="page-snap mx-auto flex min-h-0 max-w-[950px] flex-col justify-center px-6 pb-12 pt-24 text-center md:min-h-[100svh] md:pb-16 md:pt-28"
     >
       <p className="text-[13px] tracking-wide text-[var(--ink-muted)]">
         {site.name}
       </p>
-      <h1 className="mx-auto mt-4 max-w-[700px] text-4xl font-medium tracking-tight text-[var(--ink-primary)] md:text-[56px] md:leading-[64px]">
+      <h1 className="mx-auto mt-3 max-w-[700px] text-[2rem] font-medium tracking-tight text-[var(--ink-primary)] md:mt-4 md:text-[56px] md:leading-[64px]">
         {reduce ? (
           site.title
         ) : (
           <Line delay={0}>{site.title}</Line>
         )}
       </h1>
-      <p className="mx-auto mt-5 max-w-2xl text-lg font-medium tracking-tight text-[var(--ink-primary)] md:text-xl md:leading-snug">
+      <p className="mx-auto mt-4 max-w-2xl text-base font-medium tracking-tight text-[var(--ink-primary)] md:mt-5 md:text-xl md:leading-snug">
         {reduce ? (
           site.tagline
         ) : (
           <Line delay={0.1}>{site.tagline}</Line>
         )}
       </p>
-      <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-[var(--ink-secondary)]">
+      <p className="mx-auto mt-4 max-w-xl text-[14px] leading-relaxed text-[var(--ink-secondary)] md:mt-5 md:text-[15px]">
         {site.description}
       </p>
 
-      <dl className="mx-auto mt-8 grid max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+      <dl className="mx-auto mt-6 grid w-full max-w-2xl grid-cols-3 gap-2 md:mt-8 md:gap-4">
         {site.metrics.map((metric) => (
           <div
             key={metric.value}
-            className="rounded-xl border border-[var(--rule-inner)] bg-[var(--well-bg)] px-4 py-3 text-left sm:text-center"
+            className="rounded-xl border border-[var(--rule-inner)] bg-[var(--well-bg)] px-2 py-2.5 text-center md:px-4 md:py-3"
           >
-            <dt className="text-lg font-medium tracking-tight text-[var(--ink-primary)]">
+            <dt className="text-sm font-medium tracking-tight text-[var(--ink-primary)] md:text-lg">
               {metric.value}
             </dt>
-            <dd className="mt-1 text-[12px] leading-snug text-[var(--ink-muted)]">
+            <dd className="mt-1 text-[10px] leading-snug text-[var(--ink-muted)] md:text-[12px]">
               {metric.label}
             </dd>
           </div>
         ))}
       </dl>
 
-      <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-3 md:mt-10">
         <a href="#work" className="btn-primary">
           Explore my work
         </a>
@@ -59,7 +59,7 @@ export function Hero() {
       </div>
 
       <motion.div
-        className="mt-16 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 md:gap-4"
+        className="mt-10 hidden grid-cols-2 gap-3 sm:grid sm:grid-cols-3 md:mt-16 md:grid-cols-5 md:gap-4"
         initial={reduce ? false : { opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.35, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}

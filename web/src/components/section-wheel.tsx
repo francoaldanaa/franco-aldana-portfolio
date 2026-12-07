@@ -13,13 +13,13 @@ export function SectionWheel() {
   const sections = useMemo<SectionItem[]>(
     () => [
       { id: "top", label: "Intro" },
-      { id: "work", label: "About" },
+      { id: "work", label: "About me" },
       ...projects.map((project) => ({
         id: project.id,
         label:
           project.id === "mercadopago" ? "Mercado Pago" : project.company,
       })),
-      { id: "about", label: "Experience" },
+      { id: "about", label: "Career" },
       { id: "expertise", label: "Expertise" },
       { id: "contact", label: "Contact" },
     ],
