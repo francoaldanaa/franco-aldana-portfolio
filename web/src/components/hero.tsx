@@ -50,7 +50,7 @@ export function Hero() {
       </dl>
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3 md:mt-10">
-        <a href="#work" className="btn-primary">
+        <a href="#reddit-trends" className="btn-primary">
           Explore my work
         </a>
         <a href="#contact" className="btn-secondary">
