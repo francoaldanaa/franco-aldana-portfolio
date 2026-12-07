@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Franco Aldana — Senior iOS Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #000000;
+      --well-bg: #070707;
+      --phone-body: #090909;
+      --phone-rim: #2a2a2a;
+      --panel-bg: #242424;
+      --strip-bg: #101010;
+      --strip-tile: #141414;
+      --exp-card: #101313;
+      --exp-badge: #161919;
+      --tag-bg: #101414;
+
+      --rule-nav: #1b1b1b;
+      --rule-contact: #222222;
+      --rule-inner: #333333;
+      --rule-footer: #191919;
+
+      --ink-primary: #f5f5f5;
+      --ink-secondary: #aaaaaa;
+      --ink-muted: #999999;
+      --ink-caption: #888888;
+      --ink-tag: #777777;
+      --toggle-border: #666666;
+
+      --condor-green: #23ad38;
+      --wetalli-peach: #ffa167;
+      --wetalli-sky: #bce3f7;
+      --profound-orange: #f07729;
+      --showcase-yellow: #f4e83a;
+    }
+
+    body.light-theme {
+      --bg: #f8f8f8;
+      --well-bg: #ececec;
+      --panel-bg: #e6e6e6;
+      --strip-bg: #dcdcdc;
+      --strip-tile: #ffffff;
+      --exp-card: #ffffff;
+      --exp-badge: #f0f0f0;
+      --tag-bg: #eaeaea;
+
+      --rule-nav: #e0e0e0;
+      --rule-contact: #dcdcdc;
+      --rule-inner: #cccccc;
+      --rule-footer: #e0e0e0;
+
+      --ink-primary: #111111;
+      --ink-secondary: #444444;
+      --ink-muted: #555555;
+      --ink-caption: #666666;
+      --ink-tag: #555555;
+      --toggle-border: #999999;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink-primary);
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 950px;
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+    .nav-wrap {
+      border-bottom: 1px solid var(--rule-nav);
+    }
+
+    .nav {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .wordmark {
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 400;
+      color: var(--ink-primary);
+      margin-right: 40px;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+    }
+
+    .nav-link {
+      font-size: 13px;
+      line-height: 44px;
+      height: 44px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      transition: color 150ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink-primary);
+    }
+
+    .theme-toggle {
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--toggle-border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-secondary);
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--ink-primary);
+      color: var(--ink-primary);
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 150px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-headline {
+      font-size: 56px;
+      line-height: 64px;
+      font-weight: 500;
+      letter-spacing: -1px;
+      color: var(--ink-primary);
+      max-width: 700px;
+    }
+
+    .hero-line-wrap {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-line {
+      display: block;
+      transform: translateY(105%);
+      animation: heroLineReveal 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero-line-wrap:nth-child(1) .hero-line { animation-delay: 0ms; }
+    .hero-line-wrap:nth-child(2) .hero-line { animation-delay: 90ms; }
+    .hero-line-wrap:nth-child(3) .hero-line { animation-delay: 180ms; }
+
+    @keyframes heroLineReveal {
+      to { transform: translateY(0); }
+    }
+
+    .hero-sub {
+      margin-top: 20px;
+      font-size: 15px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink-secondary);
+      max-width: 590px;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: heroFadeUp 400ms ease-out 450ms forwards;
+    }
+
+    .hero-ctas {
+      margin-top: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: heroFadeUp 400ms ease-out 450ms forwards;
+    }
+
+    @keyframes heroFadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 6px;
+      background-color: #ffffff;
+      color: #111111;
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 400;
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #e6e6e6;
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 6px;
+      background-color: transparent;
+      border: 1px solid var(--rule-inner);
+      color: var(--ink-primary);
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 400;
+      transition: border-color 150ms ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--toggle-border);
+    }
+
+    /* Phone Frame Base */
+    .phone {
+      position: relative;
+      aspect-ratio: 390 / 844;
+      background-color: var(--phone-body);
+      border: 2px solid var(--phone-rim);
+      border-radius: 32px;
+      padding: 6px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.33);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background-color: #0d0d0d;
+      color: #ffffff;
+    }
+
+    .phone-screen.light {
+      background-color: #ffffff;
+      color: #111111;
+    }
+
+    .phone-screen.fdfdfd {
+      background-color: #fdfdfd;
+      color: #111111;
+    }
+
+    .phone-screen.showcase-bg {
+      background-color: #f1f4f8;
+      color: #111111;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px 4px;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      width: 38px;
+      height: 10px;
+      background-color: #1d1d1f;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.2px;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    /* Hero Collage */
+    .hero-collage-wrap {
+      margin-top: 130px;
+      width: 100%;
+      height: 540px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .hero-collage {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 18px;
+      width: 1520px;
+      flex-shrink: 0;
+      padding-top: 16px;
+    }
+
+    .collage-phone {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms ease-out;
+      will-change: transform;
+    }
+
+    .collage-phone.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .collage-phone.p-edge-l { width: 176px; margin-top: 48px; }
+    .collage-phone.p-2 { width: 184px; margin-top: 24px; }
+    .collage-phone.p-3 { width: 190px; margin-top: 10px; }
+    .collage-phone.p-center { width: 196px; margin-top: 0; z-index: 2; }
+    .collage-phone.p-5 { width: 190px; margin-top: 14px; }
+    .collage-phone.p-edge-r { width: 176px; margin-top: 42px; }
+
+    /* Hero Collage Inner UI */
+    .hc-pad { padding: 8px 10px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .hc-title { font-size: 9px; font-weight: 700; }
+    .hc-sub { font-size: 6px; color: #888888; }
+    .hc-search {
+      background: #1a1a1a;
+      border-radius: 5px;
+      padding: 5px 7px;
+      font-size: 6px;
+      color: #777777;
+    }
+    .hc-card-dark {
+      background: #161616;
+      border-radius: 6px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .hc-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+    .hc-tile {
+      aspect-ratio: 1;
+      background: #1c1c1c;
+      border-radius: 5px;
+    }
+    .hc-team-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+      margin-top: 4px;
+    }
+    .hc-avatar {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .hc-team-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 6px;
+      color: #888888;
+      margin-top: 4px;
+    }
+    .hc-headphone-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 16px 10px;
+      gap: 6px;
+    }
+    .hc-headphone-img {
+      width: 70px;
+      height: 55px;
+      object-fit: contain;
+      margin: 10px 0;
+    }
+    .hc-pill-row {
+      display: flex;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .hc-pill {
+      padding: 4px 8px;
+      border-radius: 99px;
+      font-size: 6px;
+      font-weight: 500;
+      background: #222222;
+      color: #ffffff;
+    }
+    .hc-pill.white {
+      background: #ffffff;
+      color: #111111;
+    }
+    .hc-portrait-top {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .hc-follow-pill {
+      align-self: flex-start;
+      background: #111111;
+      color: #ffffff;
+      font-size: 6px;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+    .hc-proj-card {
+      background: #f5f5f5;
+      border-radius: 6px;
+      padding: 6px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 6px;
+    }
+
+    /* Selected Work */
+    .selected-work {
+      padding-top: 180px;
+    }
+
+    .section-heading {
+      font-size: 32px;
+      line-height: 40px;
+      font-weight: 500;
+      letter-spacing: -1px;
+      color: var(--ink-primary);
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      margin-top: 40px;
+    }
+
+    .project-row + .project-row {
+      margin-top: 160px;
+    }
+
+    .project-well {
+      height: 650px;
+      background-color: var(--well-bg);
+      border-radius: 10px;
+      padding-top: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .project-phone {
+      transform: translateY(48px);
+      opacity: 0;
+      transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms ease-out;
+    }
+
+    .project-row.in-view .project-phone {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .project-row:hover .project-phone {
+      transform: translateY(-6px);
+      transition: transform 250ms ease-out;
+    }
+
+    .project-text-col {
+      display: flex;
+      justify-content: center;
+    }
+
+    .project-text {
+      width: 230px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 400ms ease-out 150ms, transform 400ms ease-out 150ms;
+    }
+
+    .project-row.in-view .project-text {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .project-mark {
+      width: 18px;
+      height: 18px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .project-name {
+      font-size: 32px;
+      line-height: 38px;
+      font-weight: 500;
+      letter-spacing: -1px;
+      color: var(--ink-primary);
+    }
+
+    .project-desc {
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 22px;
+      font-weight: 400;
+      color: var(--ink-secondary);
+    }
+
+    .project-tags {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      background-color: var(--tag-bg);
+      color: var(--ink-tag);
+      font-size: 9px;
+      line-height: 12px;
+      font-weight: 400;
+      padding: 5px 8px;
+      border-radius: 4px;
+    }
+
+    /* Project Phone Specifics */
+    .phone-condor { width: 298px; }
+    .phone-profound { width: 392px; }
+    .phone-wetalli { width: 264px; }
+    .phone-showcase { width: 254px; }
+
+    /* Condor UI */
+    .condor-ui { padding: 10px 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .condor-header { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: #111111; }
+    .condor-map {
+      height: 76px;
+      background: var(--wetalli-sky);
+      border-radius: 8px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .condor-section-title { font-size: 9px; font-weight: 700; color: #111111; }
+    .condor-list { display: flex; flex-direction: column; gap: 8px; }
+    .condor-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8f8f8;
+      padding: 6px;
+      border-radius: 8px;
+    }
+    .condor-thumb { width: 46px; height: 46px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
+    .condor-item-name { font-size: 9px; font-weight: 700; color: #111111; }
+    .condor-item-time { font-size: 7px; color: #888888; margin-top: 2px; }
+    .condor-tabs {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0 4px;
+      border-top: 1px solid #eeeeee;
+      font-size: 8px;
+      color: #888888;
+    }
+    .condor-tab.active { color: #111111; font-weight: 700; }
+
+    /* Profound UI */
+    .profound-ui { padding: 12px 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .profound-filters { display: flex; gap: 8px; }
+    .profound-filter {
+      background: #ffffff;
+      padding: 5px 10px;
+      border-radius: 99px;
+      font-size: 8px;
+      font-weight: 500;
+      color: #111111;
+    }
+    .profound-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .profound-card {
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .profound-band { height: 6px; width: 100%; }
+    .profound-card-body { padding: 10px; }
+    .profound-role { font-size: 9px; font-weight: 700; color: #111111; }
+    .profound-meta { font-size: 8px; color: #888888; margin-top: 3px; }
+
+    /* Wetalli UI */
+    .wetalli-ui { display: flex; flex-direction: column; flex: 1; }
+    .wetalli-hero-img { width: 100%; height: 180px; object-fit: cover; }
+    .wetalli-body { padding: 10px 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .wetalli-name { font-size: 11px; font-weight: 700; color: #111111; }
+    .wetalli-role { font-size: 8px; color: #888888; }
+    .wetalli-connect {
+      align-self: flex-start;
+      background: #111111;
+      color: #ffffff;
+      font-size: 8px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 99px;
+    }
+    .wetalli-services { display: flex; flex-direction: column; gap: 5px; font-size: 8px; color: #111111; }
+    .wetalli-service-row { background: #f8f8f8; padding: 6px 8px; border-radius: 6px; }
+    .wetalli-creators { display: flex; gap: 14px; margin-top: 2px; }
+    .wetalli-creator { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 7px; color: #111111; }
+    .wetalli-creator img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+
+    /* Showcase UI */
+    .showcase-ui { padding: 10px 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .showcase-tile {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      margin: 0 auto;
+    }
+    .showcase-list { display: flex; flex-direction: column; gap: 6px; }
+    .showcase-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 8px;
+      padding: 6px 8px;
+      background: #f8f8f8;
+      border-radius: 6px;
+      color: #111111;
+    }
+
+    /* Floating Chat Layer over Showcase */
+    .chat-layer {
+      position: absolute;
+      bottom: 24px;
+      width: 320px;
+      background-color: #101414;
+      border: 1px solid var(--rule-inner);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1) 400ms, opacity 400ms ease-out 400ms;
+    }
+
+    .project-row.in-view .chat-layer {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .chat-msg {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 300ms ease-out, transform 300ms ease-out;
+    }
+
+    .project-row.in-view .chat-msg:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 650ms; }
+    .project-row.in-view .chat-msg:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 770ms; }
+    .project-row.in-view .chat-msg:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 890ms; }
+
+    .chat-msg.indent {
+      padding-left: 32px;
+    }
+
+    .chat-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .chat-bubble {
+      background-color: #2a2a2a;
+      color: #f5f5f5;
+      font-size: 11px;
+      line-height: 15px;
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    .chat-input {
+      background-color: #222222;
+      color: #888888;
+      font-size: 11px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-top: 2px;
+    }
+
+    /* Take a closer look & Experience */
+    .closer-look {
+      padding-top: 120px;
+      text-align: center;
+    }
+
+    .panel-heading {
+      font-size: 24px;
+      line-height: 30px;
+      font-weight: 500;
+      letter-spacing: -0.6px;
+      color: var(--ink-primary);
+    }
+
+    .closer-sub {
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--ink-muted);
+    }
+
+    .exp-grid {
+      margin-top: 50px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      text-align: left;
+    }
+
+    .exp-card {
+      background-color: var(--exp-card);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .exp-badge {
+      width: 34px;
+      height: 34px;
+      background-color: var(--exp-badge);
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .exp-company {
+      margin-top: 12px;
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .exp-role {
+      margin-top: 2px;
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--ink-secondary);
+    }
+
+    .exp-date {
+      margin-top: 14px;
+      font-size: 10px;
+      line-height: 14px;
+      color: var(--ink-caption);
+    }
+
+    .exp-summary {
+      margin-top: 16px;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--ink-secondary);
+    }
+
+    /* Showcase spacing */
+    .showcase-row {
+      margin-top: 160px !important;
+    }
+
+    /* Expertise Panel */
+    .expertise-panel {
+      margin-top: 160px;
+      background-color: var(--panel-bg);
+      border-radius: 10px;
+      padding: 40px 48px;
+      overflow: hidden;
+    }
+
+    .expertise-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+
+    .expertise-desc {
+      margin-top: 14px;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--ink-muted);
+      max-width: 270px;
+    }
+
+    .expertise-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .expertise-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      line-height: 14px;
+      color: var(--ink-muted);
+    }
+
+    .expertise-item svg {
+      width: 16px;
+      height: 16px;
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+    }
+
+    .device-strip {
+      margin-top: 45px;
+      margin-left: -48px;
+      margin-right: -48px;
+      background-color: var(--strip-bg);
+      border-radius: 6px;
+      padding: 12px 24px;
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .device-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .strip-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      opacity: 0;
+      transition: opacity 300ms ease-out;
+    }
+
+    .expertise-panel.in-view .strip-item {
+      opacity: 1;
+    }
+
+    .strip-tile {
+      width: 44px;
+      height: 44px;
+      background-color: var(--strip-tile);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-secondary);
+    }
+
+    .strip-label {
+      font-size: 9px;
+      line-height: 12px;
+      color: var(--ink-caption);
+      white-space: nowrap;
+    }
+
+    /* Contact */
+    .contact {
+      padding-top: 180px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .contact-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      filter: grayscale(100%);
+    }
+
+    .contact-heading {
+      margin-top: 14px;
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .contact-sub {
+      margin-top: 8px;
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--ink-muted);
+    }
+
+    .contact-btn {
+      margin-top: 20px;
+    }
+
+    /* Footer */
+    .footer-wrap {
+      margin-top: 140px;
+      border-top: 1px solid var(--rule-footer);
+    }
+
+    .footer {
+      padding: 35px 0;
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    .footer-emblem {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-bio {
+      margin-top: 14px;
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--ink-muted);
+      max-width: 280px;
+    }
+
+    .footer-socials {
+      margin-top: 18px;
+      display: flex;
+      gap: 14px;
+      color: var(--ink-muted);
+    }
+
+    .footer-socials a {
+      transition: color 150ms ease;
+    }
+
+    .footer-socials a:hover {
+      color: var(--ink-primary);
+    }
+
+    .footer-col-title {
+      font-size: 12px;
+      line-height: 18px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .footer-link {
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--ink-muted);
+      transition: color 150ms ease;
+    }
+
+    .footer-link:hover {
+      color: var(--ink-primary);
+    }
+
+    .footer-bottom {
+      margin-top: 35px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule-contact);
+      font-size: 11px;
+      color: var(--ink-caption);
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .container {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .container {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+
+      .nav {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 14px 0;
+        gap: 10px;
+      }
+
+      .wordmark {
+        margin-right: 20px;
+      }
+
+      .nav-links {
+        gap: 18px;
+      }
+
+      .hero {
+        padding-top: 90px;
+      }
+
+      .hero-headline {
+        font-size: 38px;
+        line-height: 44px;
+      }
+
+      .hero-ctas {
+        gap: 12px;
+      }
+
+      .hero-collage-wrap {
+        margin-top: 70px;
+        height: auto;
+        overflow: visible;
+      }
+
+      .hero-collage {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        padding-top: 0;
+      }
+
+      .collage-phone.p-edge-l,
+      .collage-phone.p-edge-r {
+        display: none;
+      }
+
+      .collage-phone.p-2,
+      .collage-phone.p-3,
+      .collage-phone.p-center,
+      .collage-phone.p-5 {
+        width: 100%;
+        margin-top: 0;
+      }
+
+      .selected-work {
+        padding-top: 100px;
+      }
+
+      .project-row {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .project-row + .project-row {
+        margin-top: 90px;
+      }
+
+      .project-well {
+        height: 560px;
+        order: -1;
+      }
+
+      .project-phone {
+        max-width: 300px;
+      }
+
+      .project-text {
+        width: 100%;
+        max-width: 320px;
+      }
+
+      .exp-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .showcase-row {
+        margin-top: 90px !important;
+      }
+
+      .expertise-panel {
+        margin-top: 90px;
+        padding: 28px 22px;
+      }
+
+      .expertise-top {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .device-strip {
+        margin-left: -22px;
+        margin-right: -22px;
+        padding: 12px 22px;
+      }
+
+      .contact {
+        padding-top: 100px;
+      }
+
+      .footer-wrap {
+        margin-top: 90px;
+      }
+
+      .footer-cols {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-line,
+      .hero-sub,
+      .hero-ctas,
+      .collage-phone,
+      .project-phone,
+      .project-text,
+      .chat-layer,
+      .chat-msg,
+      .strip-item {
+        animation: none !important;
+        transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="nav-wrap">
+    <nav class="nav container" aria-label="Primary">
+      <div class="nav-left">
+        <a href="#" class="wordmark">Franco Aldana</a>
+        <div class="nav-links">
+          <a href="#work" class="nav-link">Work</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#expertise" class="nav-link">Resume</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <line x1="12" y1="2" x2="12" y2="4"></line>
+          <line x1="12" y1="20" x2="12" y2="22"></line>
+          <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+          <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+          <line x1="2" y1="12" x2="4" y2="12"></line>
+          <line x1="20" y1="12" x2="22" y2="12"></line>
+          <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+          <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <h1 class="hero-headline">
+        <span class="hero-line-wrap"><span class="hero-line">I’m an iOS developer</span></span>
+        <span class="hero-line-wrap"><span class="hero-line">crafting delightful</span></span>
+        <span class="hero-line-wrap"><span class="hero-line">mobile experiences</span></span>
+      </h1>
+      <p class="hero-sub">
+        Senior iOS Engineer with 10+ years of experience building premium native<br />
+        mobile applications with craftsmanship, performance, and delightful interactions.
+      </p>
+      <div class="hero-ctas">
+        <a href="#work" class="btn-primary">Explore my work</a>
+        <a href="#about" class="btn-secondary">View resume</a>
+      </div>
+    </section>
+
+    <!-- Hero Collage -->
+    <section class="hero-collage-wrap" aria-label="iOS App Screens Showcase">
+      <div class="hero-collage" id="heroCollage">
+
+        <!-- Far Left (Cropped) -->
+        <div class="phone collage-phone p-edge-l" data-delay="180" data-speed="0.9">
+          <div class="phone-screen">
+            <div class="status-bar">
+              <div class="status-pill">9:41</div>
+              <div class="status-icons">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="18" height="12" rx="2"></rect><line x1="22" y1="10" x2="22" y2="14"></line></svg>
+              </div>
+            </div>
+            <div class="hc-pad">
+              <div class="hc-title">Discover</div>
+              <div class="hc-search">Search products</div>
+              <div class="hc-card-dark">
+                <div class="hc-title">Wireless Headphones</div>
+                <div class="hc-sub">$249.99</div>
+              </div>
+              <div class="hc-sub" style="margin-top:4px;">Featured for you</div>
+              <div class="hc-grid-4">
+                <div class="hc-tile"></div><div class="hc-tile"></div><div class="hc-tile"></div><div class="hc-tile"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Second -->
+        <div class="phone collage-phone p-2" data-delay="120" data-speed="0.9">
+          <div class="phone-screen">
+            <div class="status-bar">
+              <div class="status-pill">9:41</div>
+              <div class="status-icons">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="18" height="12" rx="2"></rect><line x1="22" y1="10" x2="22" y2="14"></line></svg>
+              </div>
+            </div>
+            <div class="hc-pad">
+              <div class="hc-title">Your Store</div>
+              <div class="hc-card-dark">
+                <div class="hc-title">MacBook Pro 14″</div>
+                <div class="hc-sub">$1599</div>
+              </div>
+              <div class="hc-sub" style="margin-top:4px;">Categories</div>
+              <div class="hc-grid-4">
+                <div class="hc-tile"></div><div class="hc-tile"></div><div class="hc-tile"></div><div class="hc-tile"></div>
+                <div class="hc-tile"></div><div class="hc-tile"></div><div class="hc-tile"></div><div class="hc-tile"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Third (Light Team Phone) -->
+        <div class="phone collage-phone p-3" data-delay="60" data-speed="0.9">
+          <div class="phone-screen fdfdfd">
+            <div class="status-bar">
+              <div class="status-pill">9:41</div>
+              <div class="status-icons">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2"><rect x="2" y="6" width="18" height="12" rx="2"></rect><line x1="22" y1="10" x2="22" y2="14"></line></svg>
+              </div>
+            </div>
+            <div class="hc-pad">
+              <div class="hc-title">Team</div>
+              <div class="hc-team-grid">
+                <img data-img="0" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/3.jpg" alt="Team member portrait" class="hc-avatar" />
+                <img data-img="0" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/4.jpg" alt="Team member portrait" class="hc-avatar" />
+                <img data-img="0" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/5.jpg" alt="Team member portrait" class="hc-avatar" />
+                <img data-img="0" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/6.jpg" alt="Team member portrait" class="hc-avatar" />
+                <img data-img="0" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/7.jpg" alt="Team member portrait" class="hc-avatar" />
+                <img data-img="0" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/8.jpg" alt="Team member portrait" class="hc-avatar" />
+                <img data-img="0" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/9.jpg" alt="Team member portrait" class="hc-avatar" />
+                <img data-img="0" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/10.jpg" alt="Team member portrait" class="hc-avatar" />
+                <img data-img="0" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/11.jpg" alt="Team member portrait" class="hc-avatar" />
+                <img data-img="0" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/12.jpg" alt="Team member portrait" class="hc-avatar" />
+                <img data-img="0" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/13.jpg" alt="Team member portrait" class="hc-avatar" />
+                <img data-img="0" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/14.jpg" alt="Team member portrait" class="hc-avatar" />
+                <img data-img="0" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/15.jpg" alt="Team member portrait" class="hc-avatar" />
+                <img data-img="0" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/16.jpg" alt="Team member portrait" class="hc-avatar" />
+                <img data-img="0" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/17.jpg" alt="Team member portrait" class="hc-avatar" />
+                <img data-img="0" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/18.jpg" alt="Team member portrait" class="hc-avatar" />
+                <img data-img="0" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/19.jpg" alt="Team member portrait" class="hc-avatar" />
+                <img data-img="0" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/20.jpg" alt="Team member portrait" class="hc-avatar" />
+              </div>
+              <div class="hc-team-labels">
+                <span>Sales</span><span>Design</span><span>Finance</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center (In Front) -->
+        <div class="phone collage-phone p-center" data-delay="0" data-speed="1.0">
+          <div class="phone-screen">
+            <div class="status-bar">
+              <div class="status-pill">9:41</div>
+              <div class="status-icons">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="18" height="12" rx="2"></rect><line x1="22" y1="10" x2="22" y2="14"></line></svg>
+              </div>
+            </div>
+            <div class="hc-headphone-wrap">
+              <img data-img="1" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/0.webp" alt="White wireless over-ear headphones cutout" class="hc-headphone-img" />
+              <div style="font-size:8px;font-weight:700;color:#ffffff;">Wireless Headphones</div>
+              <div style="font-size:7px;color:#888888;">$249.99</div>
+              <div class="hc-pill-row">
+                <span class="hc-pill white">Buy</span>
+                <span class="hc-pill">Details</span>
+                <span class="hc-pill">Save</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right of Center (Light) -->
+        <div class="phone collage-phone p-5" data-delay="60" data-speed="0.9">
+          <div class="phone-screen fdfdfd">
+            <div class="status-bar">
+              <div class="status-pill">9:41</div>
+              <div class="status-icons">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2"><rect x="2" y="6" width="18" height="12" rx="2"></rect><line x1="22" y1="10" x2="22" y2="14"></line></svg>
+              </div>
+            </div>
+            <div class="hc-pad">
+              <div style="font-size:8px;font-weight:700;color:#111111;">Discover great experiences</div>
+              <img data-img="2" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/1.jpg" alt="Smiling young woman in mustard knit sweater" class="hc-portrait-top" />
+              <div>
+                <div class="hc-title">Sophie Martinez</div>
+                <div class="hc-sub">Mobile Designer · Barcelona</div>
+              </div>
+              <div class="hc-follow-pill">Follow</div>
+              <div class="hc-sub" style="margin-top:4px;">Projects</div>
+              <div class="hc-proj-card"><span>Brand system</span><span class="hc-sub">Identity</span></div>
+              <div class="hc-proj-card"><span>Campaign app</span><span class="hc-sub">Product</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Far Right (Cropped) -->
+        <div class="phone collage-phone p-edge-r" data-delay="120" data-speed="0.9">
+          <div class="phone-screen">
+            <div class="status-bar">
+              <div class="status-pill">9:41</div>
+              <div class="status-icons">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="18" height="12" rx="2"></rect><line x1="22" y1="10" x2="22" y2="14"></line></svg>
+              </div>
+            </div>
+            <div class="hc-pad">
+              <div class="hc-title">Store</div>
+              <div class="hc-card-dark" style="flex-direction:row;align-items:center;gap:8px;">
+                <div style="width:22px;height:22px;border-radius:4px;background:var(--showcase-yellow);"></div>
+                <div>
+                  <div class="hc-title">Design Kit</div>
+                  <div class="hc-sub">$29</div>
+                </div>
+              </div>
+              <div class="hc-sub" style="margin-top:4px;">Popular categories</div>
+              <div class="hc-grid-4">
+                <div class="hc-tile"></div><div class="hc-tile"></div><div class="hc-tile"></div><div class="hc-tile"></div>
+                <div class="hc-tile"></div><div class="hc-tile"></div><div class="hc-tile"></div><div class="hc-tile"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Selected Work -->
+    <section class="selected-work container" id="work">
+      <h2 class="section-heading">Selected Work</h2>
+
+      <!-- 1. Condor -->
+      <article class="project-row" data-reveal>
+        <div class="project-well">
+          <div class="phone phone-condor project-phone">
+            <div class="phone-screen light">
+              <div class="status-bar">
+                <div class="status-pill">9:41</div>
+                <div class="status-icons">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2"><rect x="2" y="6" width="18" height="12" rx="2"></rect><line x1="22" y1="10" x2="22" y2="14"></line></svg>
+                </div>
+              </div>
+              <div class="condor-ui">
+                <div class="condor-header">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#23ad38"><path d="M22 6c-2 0-4 1-5 2-2-2-6-2-8 0L3 14l4 1 3-3 2 2-3 4h4l4-5c2-1 4-4 5-7z"/></svg>
+                  <span>Condor</span>
+                </div>
+                <div class="condor-map">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#1d6ff2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                </div>
+                <div class="condor-section-title">Restaurants near you</div>
+                <div class="condor-list">
+                  <div class="condor-item">
+                    <img data-img="3" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/21.jpg" alt="Dish on a blue ceramic plate" class="condor-thumb" />
+                    <div>
+                      <div class="condor-item-name">The Blue Plate</div>
+                      <div class="condor-item-time">10–30 min</div>
+                    </div>
+                  </div>
+                  <div class="condor-item">
+                    <img data-img="3" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/22.jpg" alt="Chef plating in a dark kitchen" class="condor-thumb" />
+                    <div>
+                      <div class="condor-item-name">Chef’s Table</div>
+                      <div class="condor-item-time">10–30 min</div>
+                    </div>
+                  </div>
+                  <div class="condor-item">
+                    <img data-img="3" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/23.jpg" alt="Bright sharing table of small plates" class="condor-thumb" />
+                    <div>
+                      <div class="condor-item-name">The Sharing Table</div>
+                      <div class="condor-item-time">10–30 min</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="condor-tabs">
+                  <span class="condor-tab active">Restaurants</span>
+                  <span class="condor-tab">Coffee</span>
+                  <span class="condor-tab">Catering</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="project-text-col">
+          <div class="project-text">
+            <div class="project-mark">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#23ad38"><path d="M22 6c-2 0-4 1-5 2-2-2-6-2-8 0L3 14l4 1 3-3 2 2-3 4h4l4-5c2-1 4-4 5-7z"/></svg>
+            </div>
+            <h3 class="project-name">Condor</h3>
+            <p class="project-desc">Completely redesigned onboarding flow with interactive 3D animations and optimized image loading pipeline.</p>
+            <div class="project-tags">
+              <span class="tag">SwiftUI</span>
+              <span class="tag">Combine</span>
+              <span class="tag">Realm</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Profound -->
+      <article class="project-row" data-reveal>
+        <div class="project-text-col">
+          <div class="project-text">
+            <div class="project-mark">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="2" width="20" height="20" rx="5" fill="#f07729"></rect>
+                <circle cx="12" cy="12" r="5" stroke="#ffffff" stroke-width="2.2"></circle>
+              </svg>
+            </div>
+            <h3 class="project-name">Profound</h3>
+            <p class="project-desc">Implemented adaptive layout system for optimal content display across multiple screen sizes and orientations.</p>
+            <div class="project-tags">
+              <span class="tag">SwiftUI</span>
+              <span class="tag">Combine</span>
+              <span class="tag">Core Data</span>
+            </div>
+          </div>
+        </div>
+        <div class="project-well">
+          <div class="phone phone-profound project-phone">
+            <div class="phone-screen showcase-bg">
+              <div class="status-bar">
+                <div class="status-pill">9:41</div>
+                <div class="status-icons">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2"><rect x="2" y="6" width="18" height="12" rx="2"></rect><line x1="22" y1="10" x2="22" y2="14"></line></svg>
+                </div>
+              </div>
+              <div class="profound-ui">
+                <div class="profound-filters">
+                  <span class="profound-filter">Type</span>
+                  <span class="profound-filter">Years</span>
+                  <span class="profound-filter">Price</span>
+                </div>
+                <div class="profound-grid">
+                  <div class="profound-card">
+                    <div class="profound-band" style="background:#f07729;"></div>
+                    <div class="profound-card-body">
+                      <div class="profound-role">Remote role</div>
+                      <div class="profound-meta">$120k</div>
+                    </div>
+                  </div>
+                  <div class="profound-card">
+                    <div class="profound-band" style="background:#23ad38;"></div>
+                    <div class="profound-card-body">
+                      <div class="profound-role">Product position</div>
+                      <div class="profound-meta">5 yrs</div>
+                    </div>
+                  </div>
+                  <div class="profound-card">
+                    <div class="profound-band" style="background:#bce3f7;"></div>
+                    <div class="profound-card-body">
+                      <div class="profound-role">Growth role</div>
+                      <div class="profound-meta">$95k</div>
+                    </div>
+                  </div>
+                  <div class="profound-card">
+                    <div class="profound-band" style="background:#ffa167;"></div>
+                    <div class="profound-card-body">
+                      <div class="profound-role">Design role</div>
+                      <div class="profound-meta">3 yrs</div>
+                    </div>
+                  </div>
+                  <div class="profound-card">
+                    <div class="profound-band" style="background:#f07729;"></div>
+                    <div class="profound-card-body">
+                      <div class="profound-role">Engineering lead</div>
+                      <div class="profound-meta">$140k</div>
+                    </div>
+                  </div>
+                  <div class="profound-card">
+                    <div class="profound-band" style="background:#23ad38;"></div>
+                    <div class="profound-card-body">
+                      <div class="profound-role">Senior role</div>
+                      <div class="profound-meta">8 yrs</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Wetalli -->
+      <article class="project-row" data-reveal>
+        <div class="project-well">
+          <div class="phone phone-wetalli project-phone">
+            <div class="phone-screen light">
+              <div class="status-bar">
+                <div class="status-pill">9:41</div>
+                <div class="status-icons">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2"><rect x="2" y="6" width="18" height="12" rx="2"></rect><line x1="22" y1="10" x2="22" y2="14"></line></svg>
+                </div>
+              </div>
+              <div class="wetalli-ui">
+                <img data-img="4" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/2.jpg" alt="Editorial portrait of a smiling young woman" class="wetalli-hero-img" />
+                <div class="wetalli-body">
+                  <div>
+                    <div class="wetalli-name">Lucas</div>
+                    <div class="wetalli-role">Creative Director</div>
+                  </div>
+                  <div class="wetalli-connect">Connect</div>
+                  <div class="wetalli-services">
+                    <div class="condor-section-title">Available services</div>
+                    <div class="wetalli-service-row">Photography</div>
+                    <div class="wetalli-service-row">Creative direction</div>
+                    <div class="wetalli-service-row">Video production</div>
+                  </div>
+                  <div>
+                    <div class="condor-section-title">Creators near you</div>
+                    <div class="wetalli-creators">
+                      <div class="wetalli-creator">
+                        <img data-img="5" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/24.jpg" alt="Mia portrait" />
+                        <span>Mia</span>
+                      </div>
+                      <div class="wetalli-creator">
+                        <img data-img="5" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/25.jpg" alt="Daniel portrait" />
+                        <span>Daniel</span>
+                      </div>
+                      <div class="wetalli-creator">
+                        <img data-img="5" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/26.jpg" alt="Elena portrait" />
+                        <span>Elena</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="project-text-col">
+          <div class="project-text">
+            <div class="project-mark">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="2" width="20" height="20" rx="5" fill="#ffa167"></rect>
+                <circle cx="12" cy="9" r="2.5" fill="#ffffff"></circle>
+                <path d="M7 18c0-2.5 2.2-4 5-4s5 1.5 5 4" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <h3 class="project-name">Wetalli</h3>
+            <p class="project-desc">Architected composable UI component system enabling dynamic interface construction based on user preferences and content types.</p>
+            <div class="project-tags">
+              <span class="tag">SwiftUI</span>
+              <span class="tag">Combine</span>
+              <span class="tag">GRDB</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Take a closer look & Experience -->
+    <section class="closer-look container" id="about">
+      <h2 class="panel-heading">Take a closer look</h2>
+      <p class="closer-sub">Dive deeper into the details of my projects and the decisions behind them.</p>
+
+      <div class="exp-grid">
+        <div class="exp-card">
+          <div class="exp-badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" fill="#ff4500"></circle>
+              <circle cx="9.5" cy="13" r="1.2" fill="#ffffff"></circle>
+              <circle cx="14.5" cy="13" r="1.2" fill="#ffffff"></circle>
+              <path d="M9 16c1 1 5 1 6 0" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="exp-company">Reddit</div>
+          <div class="exp-role">iOS Engineer</div>
+          <div class="exp-date">2022 — 2025</div>
+          <p class="exp-summary">Senior iOS engineer building core shopping experiences for millions of users.</p>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" fill="#2d68ff"></circle>
+              <path d="M7 15V9l5 4 5-4v6" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <div class="exp-company">Mercado Libre</div>
+          <div class="exp-role">Senior iOS Engineer</div>
+          <div class="exp-date">2019 — 2022</div>
+          <p class="exp-summary">Led iOS architecture for high-impact features across the marketplace ecosystem.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Showcase -->
+    <section class="container">
+      <article class="project-row showcase-row" data-reveal>
+        <div class="project-text-col">
+          <div class="project-text">
+            <div class="project-mark">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="2" width="20" height="20" rx="5" fill="#f4e83a"></rect>
+                <rect x="6" y="6" width="5" height="5" rx="1" fill="#111111"></rect>
+                <rect x="13" y="6" width="5" height="5" rx="1" fill="#111111"></rect>
+                <rect x="6" y="13" width="5" height="5" rx="1" fill="#111111"></rect>
+                <rect x="13" y="13" width="5" height="5" rx="1" fill="#111111"></rect>
+              </svg>
+            </div>
+            <h3 class="project-name">Showcase</h3>
+            <p class="project-desc">Designed and implemented a sophisticated component architecture powering dynamic user-generated content feeds.</p>
+            <div class="project-tags">
+              <span class="tag">SwiftUI</span>
+              <span class="tag">Combine</span>
+              <span class="tag">Core Data</span>
+            </div>
+          </div>
+        </div>
+        <div class="project-well">
+          <div class="phone phone-showcase project-phone">
+            <div class="phone-screen light">
+              <div class="status-bar">
+                <div class="status-pill">9:41</div>
+                <div class="status-icons">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2"><rect x="2" y="6" width="18" height="12" rx="2"></rect><line x1="22" y1="10" x2="22" y2="14"></line></svg>
+                </div>
+              </div>
+              <div class="showcase-ui">
+                <div class="condor-section-title">Services near you</div>
+                <div class="showcase-grid">
+                  <img data-img="6" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/27.jpg" alt="Service tile" class="showcase-tile" />
+                  <img data-img="6" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/28.jpg" alt="Service tile" class="showcase-tile" />
+                  <img data-img="6" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/29.jpg" alt="Service tile" class="showcase-tile" />
+                  <img data-img="6" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/30.jpg" alt="Service tile" class="showcase-tile" />
+                  <img data-img="6" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/31.jpg" alt="Service tile" class="showcase-tile" />
+                  <img data-img="6" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/32.jpg" alt="Service tile" class="showcase-tile" />
+                </div>
+                <div class="condor-section-title">Top rated today</div>
+                <div class="showcase-list">
+                  <div class="showcase-row"><span>Clara</span><span>4.9</span></div>
+                  <div class="showcase-row"><span>Marco</span><span>4.8</span></div>
+                  <div class="showcase-row"><span>Nina</span><span>4.9</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Chat Layer -->
+          <div class="chat-layer">
+            <div class="chat-msg">
+              <img data-img="7" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/33.jpg" alt="User avatar" class="chat-avatar" />
+              <div class="chat-bubble">Looking for a photographer this weekend 📸</div>
+            </div>
+            <div class="chat-msg indent">
+              <div class="chat-bubble">Any recommendations for outdoor shoots?</div>
+            </div>
+            <div class="chat-msg">
+              <img data-img="7" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/34.jpg" alt="User avatar" class="chat-avatar" />
+              <div class="chat-bubble">Studio light setup available</div>
+            </div>
+            <div class="chat-input">Message...</div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Expertise Panel -->
+    <section class="container" id="expertise">
+      <div class="expertise-panel" data-reveal>
+        <div class="expertise-top">
+          <div>
+            <h2 class="panel-heading">What I do best</h2>
+            <p class="expertise-desc">Over a decade of experience building performant, accessible iOS applications for products serving millions of users.</p>
+          </div>
+          <div class="expertise-list">
+            <div class="expertise-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              <span>Performance optimization</span>
+            </div>
+            <div class="expertise-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              <span>Architecture &amp; scalability</span>
+            </div>
+            <div class="expertise-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"></circle><circle cx="6" cy="18" r="2.5"></circle><circle cx="18" cy="18" r="2.5"></circle><line x1="12" y1="7.5" x2="6" y2="15.5"></line><line x1="12" y1="7.5" x2="18" y2="15.5"></line><line x1="8.5" y1="18" x2="15.5" y2="18"></line></svg>
+              <span>Team leadership</span>
+            </div>
+            <div class="expertise-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><line x1="10" y1="7" x2="18" y2="7"></line><line x1="10" y1="11" x2="18" y2="11"></line><line x1="10" y1="15" x2="14" y2="15"></line></svg>
+              <span>Technical writing</span>
+            </div>
+            <div class="expertise-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+              <span>Design implementation</span>
+            </div>
+            <div class="expertise-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              <span>Code quality</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="device-strip" aria-label="Platforms and Tools">
+          <div class="strip-item"><div class="strip-tile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="12" y1="18" x2="12" y2="18"></line></svg></div><span class="strip-label">iPhone</span></div>
+          <div class="strip-item"><div class="strip-tile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="2" width="16" height="20" rx="2"></rect></svg></div><span class="strip-label">iPad</span></div>
+          <div class="strip-item"><div class="strip-tile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="6" width="12" height="12" rx="3"></rect><line x1="9" y1="2" x2="15" y2="2"></line><line x1="9" y1="22" x2="15" y2="22"></line></svg></div><span class="strip-label">Watch</span></div>
+          <div class="strip-item"><div class="strip-tile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12c0-3 2-5 6-5h8c4 0 6 2 6 5s-2 5-6 5c-2 0-3-2-4-2s-2 2-4 2c-4 0-6-2-6-5z"></path></svg></div><span class="strip-label">Vision Pro</span></div>
+          <div class="strip-item"><div class="strip-tile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="13" rx="2"></rect><line x1="2" y1="20" x2="22" y2="20"></line></svg></div><span class="strip-label">Mac</span></div>
+          <div class="strip-item"><div class="strip-tile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 22 12 12 22 2 12 12 2"></polygon></svg></div><span class="strip-label">SwiftUI</span></div>
+          <div class="strip-item"><div class="strip-tile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"></rect></svg></div><span class="strip-label">UIKit</span></div>
+          <div class="strip-item"><div class="strip-tile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="12" r="5"></circle><circle cx="16" cy="12" r="5"></circle></svg></div><span class="strip-label">Combine</span></div>
+          <div class="strip-item"><div class="strip-tile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg></div><span class="strip-label">Core Data</span></div>
+          <div class="strip-item"><div class="strip-tile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg></div><span class="strip-label">GRDB</span></div>
+          <div class="strip-item"><div class="strip-tile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></div><span class="strip-label">Xcode</span></div>
+          <div class="strip-item"><div class="strip-tile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 15"></polyline></svg></div><span class="strip-label">Instruments</span></div>
+          <div class="strip-item"><div class="strip-tile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div><span class="strip-label">Sentry</span></div>
+          <div class="strip-item"><div class="strip-tile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4m0 12v4M2 12h4m12 0h4"></path></svg></div><span class="strip-label">Figma</span></div>
+          <div class="strip-item"><div class="strip-tile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"></circle><path d="M9 15c1 1 5 1 6 0"></path></svg></div><span class="strip-label">GitHub</span></div>
+          <div class="strip-item"><div class="strip-tile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div><span class="strip-label">Fastlane</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact container" id="contact">
+      <img data-img="8" src="https://images.tryjuice.ai/assets/gen_rfNcBb6T6pIrX5gHhyeW-BdK/35.jpg" alt="Franco Aldana" class="contact-avatar" />
+      <h2 class="contact-heading">Interested in working together?</h2>
+      <p class="contact-sub">Available for senior iOS engineering roles and mobile architecture consulting.</p>
+      <a href="/cdn-cgi/l/email-protection#056d6069696a456377646b666a646961646b642b666a68" class="btn-primary contact-btn">Get in touch</a>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-wrap">
+    <div class="footer container">
+      <div class="footer-cols">
+        <div class="footer-brand">
+          <div class="footer-emblem">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.75" stroke-linejoin="round">
+              <polygon points="12 2 22 9 18 21 6 21 2 9 12 2"></polygon>
+              <line x1="2" y1="9" x2="22" y2="9"></line>
+              <line x1="12" y1="2" x2="12" y2="21"></line>
+            </svg>
+          </div>
+          <p class="footer-bio">Senior iOS Engineer crafting premium native mobile experiences with focus on performance, architecture, and delightful interactions.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="LinkedIn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            </a>
+            <a href="#" aria-label="X">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4L4 20"></path></svg>
+            </a>
+            <a href="/cdn-cgi/l/email-protection#0c64696060634c6a7e6d626f636d60686d626d226f6361" aria-label="Email">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><polyline points="22,6 12,13 2,6"></polyline></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Work</div>
+          <div class="footer-links">
+            <a href="#work" class="footer-link">Condor</a>
+            <a href="#work" class="footer-link">Profound</a>
+            <a href="#work" class="footer-link">Wetalli</a>
+            <a href="#work" class="footer-link">Showcase</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">About</div>
+          <div class="footer-links">
+            <a href="#about" class="footer-link">Experience</a>
+            <a href="#expertise" class="footer-link">Expertise</a>
+            <a href="#expertise" class="footer-link">Resume</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <div class="footer-links">
+            <a href="#contact" class="footer-link">Get in touch</a>
+            <a href="#contact" class="footer-link">Availability</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2025 Franco Aldana. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    (function () {
+      try {
+        // Theme toggle
+        var toggle = document.getElementById('themeToggle');
+        if (toggle) {
+          toggle.addEventListener('click', function () {
+            document.body.classList.toggle('light-theme');
+          });
+        }
+
+        // Hero collage entrance from 600ms
+        var collagePhones = document.querySelectorAll('.collage-phone');
+        setTimeout(function () {
+          collagePhones.forEach(function (phone) {
+            var delay = parseInt(phone.getAttribute('data-delay') || '0', 10);
+            setTimeout(function () {
+              phone.classList.add('is-visible');
+            }, delay);
+          });
+        }, 600);
+
+        // Scroll parallax on hero collage
+        var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!prefersReduced) {
+          window.addEventListener('scroll', function () {
+            var y = window.scrollY;
+            if (y > 900) return;
+            collagePhones.forEach(function (phone) {
+              if (!phone.classList.contains('is-visible')) return;
+              var speed = parseFloat(phone.getAttribute('data-speed') || '0.9');
+              var offset = y * (1 - speed);
+              phone.style.transform = 'translateY(' + (-offset) + 'px)';
+            });
+          }, { passive: true });
+        }
+
+        // IntersectionObserver for project rows and expertise panel
+        var revealEls = document.querySelectorAll('[data-reveal]');
+        if ('IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                if (entry.target.classList.contains('expertise-panel')) {
+                  var items = entry.target.querySelectorAll('.strip-item');
+                  items.forEach(function (item, idx) {
+                    item.style.transitionDelay = (idx * 30) + 'ms';
+                  });
+                }
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.15 });
+
+          revealEls.forEach(function (el) {
+            observer.observe(el);
+          });
+        } else {
+          revealEls.forEach(function (el) {
+            el.classList.add('in-view');
+          });
+        }
+      } catch (e) {
+        document.querySelectorAll('.collage-phone').forEach(function (p) { p.classList.add('is-visible'); });
+        document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('in-view'); });
+      }
+    })();
+  </script>
+</body>
+</html>

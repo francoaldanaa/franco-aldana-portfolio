@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40" fill="none">
+  <circle cx="18" cy="20" r="14" fill="#2563EB"/>
+  <path d="M10 22c4-8 12-12 20-10-6 2-10 8-12 14-3-1-6-2-8-4z" fill="#fff" fill-opacity=".9"/>
+  <text x="40" y="26" font-family="Inter,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="currentColor">Condor</text>
+</svg>

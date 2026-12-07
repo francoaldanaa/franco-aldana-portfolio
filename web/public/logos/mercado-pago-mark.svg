@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" fill="currentColor" role="img" aria-label="Mercado Pago">
+  <!-- handshake pill -->
+  <ellipse cx="70" cy="60" rx="62" ry="40"/>
+  <g fill="none" stroke="#000" stroke-width="0"></g>
+  <!-- cut hands as negative space isn't easy; use simplified mark + wordmark -->
+  <g transform="translate(150,28)">
+    <text x="0" y="34" font-family="Inter, Helvetica, Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="-0.5">mercado</text>
+    <text x="0" y="76" font-family="Inter, Helvetica, Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="-0.5">pago</text>
+  </g>
+</svg>

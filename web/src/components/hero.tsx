@@ -1,0 +1,104 @@
+"use client";
+
+import { motion, useReducedMotion } from "motion/react";
+import { projects } from "@/config/projects";
+import { site } from "@/config/site";
+
+export function Hero() {
+  const reduce = useReducedMotion();
+
+  return (
+    <section
+      id="top"
+      className="page-snap mx-auto flex min-h-[100svh] max-w-[950px] flex-col justify-center px-6 pb-16 pt-28 text-center"
+    >
+      <p className="text-[13px] tracking-wide text-[var(--ink-muted)]">
+        {site.name}
+      </p>
+      <h1 className="mx-auto mt-4 max-w-[700px] text-4xl font-medium tracking-tight text-[var(--ink-primary)] md:text-[56px] md:leading-[64px]">
+        {reduce ? (
+          <>
+            {site.title}
+            <br />
+            Crafting native iOS experiences
+          </>
+        ) : (
+          <>
+            <Line delay={0}>{site.title}</Line>
+            <Line delay={0.09}>Crafting native</Line>
+            <Line delay={0.18}>iOS experiences</Line>
+          </>
+        )}
+      </h1>
+      <p className="mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-[var(--ink-secondary)]">
+        {site.tagline} {site.priorEmployers}
+      </p>
+      <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <a href="#work" className="btn-primary">
+          Explore my work
+        </a>
+        <a href="#contact" className="btn-secondary">
+          Contact
+        </a>
+      </div>
+
+      <motion.div
+        className="mt-20 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 md:gap-4"
+        initial={reduce ? false : { opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.35, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        aria-label="App preview strip"
+      >
+        {projects.map((project) => {
+          const poster =
+            project.heroPoster ?? project.videos[0]?.poster ?? "";
+          return (
+            <a
+              key={project.id}
+              href={`#${project.id}`}
+              className="group overflow-hidden rounded-2xl border border-[var(--rule-inner)] bg-[var(--well-bg)] outline-none transition focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)]"
+              aria-label={`Jump to ${project.name}`}
+            >
+              <motion.div
+                className="aspect-[9/16] w-full bg-[#111]"
+                whileHover={reduce ? undefined : { y: -4 }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={poster}
+                  alt=""
+                  className="h-full w-full object-cover opacity-90 transition group-hover:opacity-100"
+                  loading="lazy"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).style.display = "none";
+                  }}
+                />
+              </motion.div>
+            </a>
+          );
+        })}
+      </motion.div>
+    </section>
+  );
+}
+
+function Line({
+  children,
+  delay,
+}: {
+  children: React.ReactNode;
+  delay: number;
+}) {
+  return (
+    <span className="block overflow-hidden">
+      <motion.span
+        className="block"
+        initial={{ y: "105%" }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {children}
+      </motion.span>
+    </span>
+  );
+}

@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #000000;
+  --well-bg: #070707;
+  --phone-body: #090909;
+  --phone-rim: #2a2a2a;
+  --panel-bg: #242424;
+  --exp-card: #101313;
+  --tag-bg: #101414;
+
+  --rule-nav: #1b1b1b;
+  --rule-contact: #222222;
+  --rule-inner: #333333;
+
+  --ink-primary: #f5f5f5;
+  --ink-secondary: #aaaaaa;
+  --ink-muted: #999999;
+  --ink-caption: #888888;
+  --ink-tag: #777777;
+  --toggle-border: #666666;
+
+  --background: var(--bg);
+  --foreground: var(--ink-primary);
+}
+
+.light {
+  --bg: #f8f8f8;
+  --well-bg: #ececec;
+  --panel-bg: #e6e6e6;
+  --exp-card: #ffffff;
+  --tag-bg: #eaeaea;
+
+  --rule-nav: #e0e0e0;
+  --rule-contact: #dcdcdc;
+  --rule-inner: #cccccc;
+
+  --ink-primary: #111111;
+  --ink-secondary: #444444;
+  --ink-muted: #555555;
+  --ink-caption: #666666;
+  --ink-tag: #555555;
+  --toggle-border: #999999;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: 74px;
+  background-color: var(--bg);
+  color: var(--ink-primary);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink-primary);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.page-snap,
+.project-snap {
+  scroll-snap-align: center;
+  scroll-snap-stop: normal;
+}
+
+.project-snap {
+  scroll-snap-stop: always;
+}
+
+.logo-theme-tint {
+  filter: brightness(0) invert(1);
+}
+
+.light .logo-theme-tint {
+  filter: brightness(0);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex h-11 items-center justify-center rounded-full bg-[var(--ink-primary)] px-6 text-[13px] font-medium text-[var(--bg)] transition-opacity hover:opacity-90;
+  }
+
+  .btn-secondary {
+    @apply inline-flex h-11 items-center justify-center rounded-full border border-[var(--rule-inner)] px-6 text-[13px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--ink-primary)] hover:text-[var(--ink-primary)];
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
+}

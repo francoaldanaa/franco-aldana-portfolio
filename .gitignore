@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.env.*
+
+# Keep source recordings local — deploy uses optimized copies under web/public
+original-assets/*
+!original-assets/.gitkeep
+original-assets/logos/*
+!original-assets/logos/.gitkeep
+
+web/node_modules/
+web/.next/
+web/out/
+web/next-env.d.ts
+*.log
+.vercel
